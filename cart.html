@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKTOS | Carrinho</title>
+    
+    <!-- Meta tags para SEO -->
+    <meta name="description" content="Revise seus produtos no carrinho ARKTOS. Moda essencial com qualidade premium e entrega rápida.">
+    <meta name="keywords" content="carrinho, compras, moda, ARKTOS, roupa, estilo, e-commerce">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="ARKTOS | Carrinho de Compras">
+    <meta property="og:description" content="Finalize sua compra na ARKTOS. Estilo essencial que transcende temporadas.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arktos.com/cart.html">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/cart.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <!-- Acessibilidade - Skip to Content -->
+    <style>
+        .skip-to-content {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            z-index: 9999;
+        }
+        .skip-to-content:focus {
+            top: 0;
+        }
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to Content Link (Acessibilidade) -->
+    <a href="#cart-main-content" class="skip-to-content">
+        Ir para o conteúdo principal
+    </a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-logo">
+            <a href="home.html" class="arktos-logo logo-small" aria-label="ARKTOS - Página inicial">
+                <div class="logo-text-container">
+                    <div class="logo-text">ARKTOS</div>
+                </div>
+            </a>
+        </div>
+        
+        <nav class="header-nav" aria-label="Navegação principal">
+            <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html#collection">Coleção</a></li>
+                <li><a href="home.html#about">Sobre</a></li>
+                <li><a href="home.html#contact">Contato</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-actions">
+            <div class="user-welcome" id="userWelcome" aria-live="polite"></div>
+            <a href="cart.html" class="cart-icon active" aria-label="Carrinho de compras">
+                <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+                <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+            </a>
+            <button class="logout-btn" id="logoutBtn" aria-label="Sair da conta">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                <span class="btn-text">Sair</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Navegação estrutural">
+        <div class="container">
+            <a href="home.html">Home</a> / 
+            <span aria-current="page">Carrinho</span>
+        </div>
+    </nav>
+
+    <!-- Cart Main -->
+    <main class="cart-main" id="cart-main-content">
+        <div class="container">
+            <h1 class="page-title">Seu Carrinho</h1>
+            <p class="page-subtitle">Revise seus produtos antes de finalizar a compra</p>
+            
+            <div class="cart-layout">
+                <!-- Cart Items Section -->
+                <div class="cart-items-section">
+                    <div class="cart-header">
+                        <div class="cart-header-info">
+                            <h2>Produtos no Carrinho</h2>
+                            <div class="cart-stats" id="cartStats" aria-live="polite">
+                                <span id="itemsCount">0 itens</span>
+                            </div>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="btn-clear" id="clearCart" aria-label="Limpar todos os itens do carrinho">
+                                <i class="fas fa-trash" aria-hidden="true"></i>
+                                <span class="btn-text">Limpar Carrinho</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-items-container">
+                        <div class="cart-items" id="cartItems" role="list" aria-label="Lista de produtos no carrinho">
+                            <!-- Cart items will be loaded here -->
+                            <div class="empty-cart" id="emptyCart">
+                                <div class="empty-cart-icon" aria-hidden="true">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <h3>Seu carrinho está vazio</h3>
+                                <p>Adicione produtos incríveis da ARKTOS!</p>
+                                <a href="home.html#collection" class="btn btn-primary">
+                                    <i class="fas fa-store" aria-hidden="true"></i>
+                                    Ver Coleção
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cart Tips -->
+                    <div class="cart-tips" role="complementary">
+                        <h3 class="visually-hidden">Dicas úteis</h3>
+                        <div class="tip">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>Frete grátis para compras acima de R$ 200</span>
+                        </div>
+                        <div class="tip">
+                            <i class="fas fa-undo"></i>
+                            <span>Devolução gratuita em 30 dias</span>
+                        </div>
+                        <div class="tip">
+                            <i class="fas fa-lock"></i>
+                            <span>Compra 100% segura</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <aside class="order-summary" aria-labelledby="order-summary-title">
+                    <h2 id="order-summary-title">Resumo do Pedido</h2>
+                    
+                    <div class="summary-details" role="region" aria-label="Detalhes do pedido">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span class="subtotal" id="subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Frete</span>
+                            <span class="shipping" id="shipping">Calcule o frete</span>
+                        </div>
+                        
+                        <!-- Discount row will be inserted here by JS -->
+                        
+                        <div class="summary-row total" role="status" aria-live="polite">
+                            <span>Total</span>
+                            <span class="total-price" id="totalPrice">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <!-- Coupon Section -->
+                    <div class="coupon-section" role="region" aria-label="Cupom de desconto">
+                        <h3>Cupom de Desconto</h3>
+                        <div class="coupon-input">
+                            <input type="text" 
+                                   id="couponCode" 
+                                   placeholder="Digite o código do cupom"
+                                   aria-label="Código do cupom de desconto">
+                            <button class="btn-apply" id="applyCoupon" aria-label="Aplicar cupom">
+                                <i class="fas fa-tag" aria-hidden="true"></i>
+                                <span class="btn-text">Aplicar</span>
+                            </button>
+                        </div>
+                        <div class="coupon-hint">
+                            <small>Cupons disponíveis: ARKTOS10, ARKTOS20, FRETEGRATIS</small>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Info -->
+                    <div class="shipping-info" role="region" aria-labelledby="shipping-title">
+                        <h3 id="shipping-title">Calcular Frete</h3>
+                        <div class="shipping-form">
+                            <input type="text" 
+                                   id="zipCode" 
+                                   placeholder="00000-000"
+                                   pattern="\d{5}-?\d{3}"
+                                   aria-label="CEP para cálculo de frete"
+                                   maxlength="9">
+                            <button class="btn-calculate" id="calculateShipping" aria-label="Calcular valor do frete">
+                                <i class="fas fa-calculator" aria-hidden="true"></i>
+                                <span class="btn-text">Calcular</span>
+                            </button>
+                        </div>
+                        <div class="shipping-options" id="shippingOptions" role="radiogroup" aria-label="Opções de frete">
+                            <!-- Shipping options will be loaded here -->
+                            <div class="shipping-placeholder">
+                                <i class="fas fa-truck" aria-hidden="true"></i>
+                                <span>Informe seu CEP para ver as opções de frete</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checkout Actions -->
+                    <div class="checkout-actions" role="region" aria-label="Ações de finalização">
+                        <button class="btn btn-primary btn-checkout" id="checkoutBtn" aria-label="Finalizar compra">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <span class="btn-text">Finalizar Compra</span>
+                        </button>
+                        <a href="home.html#collection" class="btn btn-secondary" aria-label="Continuar comprando">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                            <span class="btn-text">Continuar Comprando</span>
+                        </a>
+                        <a href="saved.html" class="btn btn-text" aria-label="Ver itens salvos">
+                            <i class="far fa-bookmark" aria-hidden="true"></i>
+                            <span class="btn-text">Itens Salvos</span>
+                        </a>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="payment-methods" role="region" aria-labelledby="payment-methods-title">
+                        <h3 id="payment-methods-title">Formas de Pagamento</h3>
+                        <div class="payment-icons" aria-label="Métodos de pagamento aceitos">
+                            <i class="fab fa-cc-visa" title="Visa" aria-label="Visa"></i>
+                            <i class="fab fa-cc-mastercard" title="Mastercard" aria-label="Mastercard"></i>
+                            <i class="fab fa-cc-amex" title="American Express" aria-label="American Express"></i>
+                            <i class="fab fa-cc-paypal" title="PayPal" aria-label="PayPal"></i>
+                            <i class="fas fa-barcode" title="Boleto Bancário" aria-label="Boleto Bancário"></i>
+                            <i class="fas fa-qrcode" title="PIX" aria-label="PIX"></i>
+                            <i class="fas fa-university" title="Transferência Bancária" aria-label="Transferência Bancária"></i>
+                        </div>
+                    </div>
+
+                    <!-- Security Info -->
+                    <div class="security-info" role="region" aria-label="Informações de segurança">
+                        <div class="security-item">
+                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                            <div>
+                                <strong>Compra 100% segura</strong>
+                                <small>SSL certificado</small>
+                            </div>
+                        </div>
+                        <div class="security-item">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <div>
+                                <strong>Dados protegidos</strong>
+                                <small>Criptografia avançada</small>
+                            </div>
+                        </div>
+                        <div class="security-item">
+                            <i class="fas fa-undo" aria-hidden="true"></i>
+                            <div>
+                                <strong>Devolução fácil</strong>
+                                <small>30 dias para devolver</small>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+            
+            <!-- Frequently Bought Together -->
+            <section class="related-products" aria-labelledby="related-products-title">
+                <h2 id="related-products-title">Quem comprou isto também levou</h2>
+                <div class="related-products-grid">
+                    <!-- Would be populated by JavaScript -->
+                    <div class="related-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Carregando sugestões...</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="arktos-logo logo-medium" aria-label="ARKTOS Logo">
+                        <div class="logo-visual">
+                            <div class="logo-diamond"></div>
+                            <div class="logo-inner"></div>
+                            <div class="logo-core"></div>
+                        </div>
+                        <div class="logo-text-container">
+                            <div class="logo-text">ARKTOS</div>
+                            <div class="logo-tagline">ESSENTIALS</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="footer-description">ARKTOS representa a interseção entre funcionalidade e estética. Criamos peças essenciais que transcendem temporadas.</p>
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Receba ofertas exclusivas e novidades</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Seu e-mail" aria-label="Insira seu e-mail para newsletter">
+                        <button type="submit" aria-label="Inscrever-se na newsletter">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="home.html#collection">Coleção</a></li>
+                    <li><a href="home.html#about">Sobre</a></li>
+                    <li><a href="home.html#contact">Contato</a></li>
+                    <li><a href="cart.html">Carrinho</a></li>
+                    <li><a href="orders.html">Meus Pedidos</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato & Suporte</h3>
+                <p><i class="fas fa-envelope" aria-hidden="true"></i> contato@arktos.com</p>
+                <p><i class="fas fa-phone" aria-hidden="true"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> São Paulo, SP</p>
+                <p><i class="fas fa-clock" aria-hidden="true"></i> Seg-Sex: 9h-18h</p>
+                
+                <div class="social-links" aria-label="Redes sociais">
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Pinterest">
+                        <i class="fab fa-pinterest"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-policies">
+                <h3>Políticas</h3>
+                <ul>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Trocas e Devoluções</a></li>
+                    <li><a href="#">Entregas e Prazos</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="payment-methods-footer">
+                <span>Pagamento seguro via:</span>
+                <div class="payment-icons-small">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fas fa-barcode"></i>
+                    <i class="fas fa-qrcode"></i>
+                </div>
+            </div>
+            <p>&copy; 2024 ARKTOS. Todos os direitos reservados.</p>
+            <p class="footer-cnpj">CNPJ: 12.345.678/0001-90</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/logo.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+    
+    <!-- Service Worker para funcionalidade offline -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registrado com sucesso: ', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Falha ao registrar ServiceWorker: ', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

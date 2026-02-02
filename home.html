@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKTOS | Moda Essencial</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/home.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos para filtros */
+        .collection-filters {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+        
+        .filter-category {
+            margin-bottom: 25px;
+        }
+        
+        .filter-category h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: #cccccc;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            color: #cccccc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+        
+        .filter-btn.active {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-clear {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ff6b6b;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-clear:hover {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: #ff6b6b;
+        }
+        
+        /* Contador de produtos */
+        .products-count {
+            text-align: center;
+            color: #888888;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        .products-count strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        /* Ajustes para imagens reais */
+        .product-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.7) 100%);
+        }
+        
+        /* Responsive filters */
+        @media (max-width: 768px) {
+            .filter-options {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+            
+            .collection-filters {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">
+            <a href="home.html" class="arktos-logo logo-small">
+                <div class="logo-text-container">
+                    <div class="logo-text">ARKTOS</div>
+                </div>
+            </a>
+        </div>
+        
+        <nav class="header-nav">
+            <ul class="nav-menu">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="#collection">Coleção</a></li>
+                <li><a href="about.html">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-actions">
+            <div class="user-welcome" id="userWelcome"></div>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <button class="logout-btn" id="logoutBtn">Sair</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1>ESSENCIAIS<br>REIMAGINADOS</h1>
+            <p>Moda atemporal para o estilo contemporâneo. Peças essenciais projetadas para durar.</p>
+            <div class="hero-buttons">
+                <a href="#collection" class="btn btn-primary">Explorar Coleção</a>
+                <a href="about.html" class="btn btn-secondary">Sobre Nós</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section class="collection" id="collection">
+        <div class="section-header">
+            <h2 class="section-title">Coleção Completa</h2>
+            <p class="section-subtitle">Peças fundamentais com design minimalista</p>
+        </div>
+        
+        <!-- Filtros -->
+        <div class="collection-filters">
+            <div class="filter-category">
+                <h3>Categorias</h3>
+                <div class="filter-options" id="categoryFilters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="blazers">Blazers</button>
+                    <button class="filter-btn" data-filter="shirts">Camisas</button>
+                    <button class="filter-btn" data-filter="pants">Calças</button>
+                    <button class="filter-btn" data-filter="jackets">Jaquetas</button>
+                    <button class="filter-btn" data-filter="sweaters">Moletons</button>
+                    <button class="filter-btn" data-filter="suits">Ternos</button>
+                </div>
+            </div>
+            
+            <div class="filter-category">
+                <h3>Preço</h3>
+                <div class="filter-options" id="priceFilters">
+                    <button class="filter-btn" data-filter="price-0-200">Até R$ 200</button>
+                    <button class="filter-btn" data-filter="price-200-500">R$ 200-500</button>
+                    <button class="filter-btn" data-filter="price-500-1000">R$ 500-1000</button>
+                    <button class="filter-btn" data-filter="price-1000+">Acima de R$ 1000</button>
+                </div>
+            </div>
+            
+            <div class="filter-actions">
+                <button class="btn-clear" id="clearFilters">
+                    <i class="fas fa-times"></i>
+                    Limpar Filtros
+                </button>
+            </div>
+        </div>
+        
+        <!-- Contador -->
+        <div class="products-count">
+            Mostrando <strong id="visibleCount">0</strong> de <strong id="totalCount">0</strong> produtos
+        </div>
+        
+        <!-- Grid de Produtos -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Produtos serão carregados via JavaScript -->
+        </div>
+        
+        <!-- Botão Carregar Mais -->
+        <div class="collection-actions">
+            <button class="btn btn-secondary" id="loadMore">Carregar Mais Produtos</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="arktos-logo logo-medium">
+                        <div class="logo-visual">
+                            <div class="logo-diamond"></div>
+                            <div class="logo-inner"></div>
+                            <div class="logo-core"></div>
+                        </div>
+                        <div class="logo-text-container">
+                            <div class="logo-text">ARKTOS</div>
+                            <div class="logo-tagline">ESSENTIALS</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="footer-description">ARKTOS representa a interseção entre funcionalidade e estética. Criamos peças essenciais que transcendem temporadas.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="#collection">Coleção</a></li>
+                    <li><a href="about.html">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p><i class="fas fa-envelope"></i> contato@arktos.com</p>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 ARKTOS. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/logo.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

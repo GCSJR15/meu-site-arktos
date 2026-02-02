@@ -1,0 +1,425 @@
+/* logo.css - Sistema completo de logo ARKTOS */
+
+:root {
+    --arktos-primary: #ffffff;
+    --arktos-secondary: #cccccc;
+    --arktos-accent: #888888;
+    --arktos-bg: #000000;
+    --arktos-glow: rgba(255, 255, 255, 0.3);
+}
+
+.arktos-logo {
+    position: relative;
+    margin: 0 auto;
+    cursor: pointer;
+    display: inline-block;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logo-large {
+    width: 150px;
+    height: 150px;
+}
+
+.logo-large .logo-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-diamond {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: transparent;
+    border: 3px solid var(--arktos-primary);
+    transform: rotate(45deg);
+    box-shadow: 
+        0 0 20px var(--arktos-glow),
+        inset 0 0 20px var(--arktos-glow);
+    transition: all 0.4s ease;
+    z-index: 2;
+}
+
+.logo-inner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--arktos-primary);
+    transform: rotate(0deg);
+    opacity: 0.8;
+    transition: all 0.4s ease 0.1s;
+    z-index: 3;
+}
+
+.logo-core {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: var(--arktos-primary);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 15px var(--arktos-primary),
+        0 0 30px var(--arktos-glow);
+    transition: all 0.4s ease 0.2s;
+    z-index: 4;
+}
+
+.logo-beam {
+    position: absolute;
+    width: 3px;
+    height: 140px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--arktos-primary),
+        transparent
+    );
+    transform-origin: center;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.logo-beam:nth-child(1) { transform: rotate(0deg); }
+.logo-beam:nth-child(2) { transform: rotate(90deg); }
+.logo-beam:nth-child(3) { transform: rotate(45deg); }
+.logo-beam:nth-child(4) { transform: rotate(135deg); }
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 
+            0 0 20px var(--arktos-glow),
+            inset 0 0 20px var(--arktos-glow);
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+        box-shadow: 
+            0 0 30px var(--arktos-primary),
+            inset 0 0 30px var(--arktos-glow);
+    }
+}
+
+.logo-diamond {
+    animation: logoPulse 4s infinite ease-in-out;
+}
+
+@keyframes logoRotate {
+    0% { transform: rotate(45deg); }
+    100% { transform: rotate(405deg); }
+}
+
+.logo-large:hover .logo-diamond {
+    animation: logoRotate 2s linear infinite;
+}
+
+.arktos-logo:hover .logo-diamond {
+    border-color: var(--arktos-secondary);
+    box-shadow: 
+        0 0 30px var(--arktos-primary),
+        inset 0 0 30px var(--arktos-glow);
+}
+
+.arktos-logo:hover .logo-inner {
+    transform: rotate(45deg);
+    border-color: var(--arktos-secondary);
+    opacity: 1;
+}
+
+.arktos-logo:hover .logo-core {
+    transform: scale(1.3);
+    background: var(--arktos-secondary);
+}
+
+.arktos-logo:hover .logo-beam {
+    height: 160px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--arktos-secondary),
+        transparent
+    );
+}
+
+.logo-text-container {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 100%;
+}
+
+.logo-text {
+    color: var(--arktos-primary);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-shadow: 
+        0 0 10px var(--arktos-glow),
+        0 0 20px var(--arktos-glow);
+    transition: all 0.3s ease;
+    margin-bottom: 5px;
+}
+
+.logo-tagline {
+    color: var(--arktos-accent);
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    font-weight: 300;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.arktos-logo:hover .logo-text {
+    letter-spacing: 8px;
+    text-shadow: 
+        0 0 15px var(--arktos-primary),
+        0 0 30px var(--arktos-glow);
+}
+
+.arktos-logo:hover .logo-tagline {
+    letter-spacing: 10px;
+    opacity: 1;
+}
+
+.logo-medium {
+    width: 100px;
+    height: 100px;
+}
+
+.logo-medium .logo-diamond {
+    width: 70px;
+    height: 70px;
+    border-width: 2px;
+}
+
+.logo-medium .logo-inner {
+    width: 40px;
+    height: 40px;
+    border-width: 1.5px;
+}
+
+.logo-medium .logo-core {
+    width: 18px;
+    height: 18px;
+}
+
+.logo-medium .logo-beam {
+    height: 100px;
+    width: 2px;
+}
+
+.logo-medium .logo-text {
+    font-size: 20px;
+    letter-spacing: 4px;
+    bottom: -35px;
+}
+
+.logo-medium .logo-tagline {
+    font-size: 8px;
+    letter-spacing: 6px;
+    bottom: -50px;
+}
+
+.logo-small {
+    width: 60px;
+    height: 30px;
+}
+
+.logo-small .logo-visual {
+    display: none;
+}
+
+.logo-small .logo-text-container {
+    position: relative;
+    bottom: 0;
+}
+
+.logo-small .logo-text {
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 5px var(--arktos-glow);
+}
+
+.logo-small .logo-tagline {
+    display: none;
+}
+
+.logo-minimal {
+    width: 80px;
+    height: 80px;
+}
+
+.logo-minimal .logo-diamond {
+    width: 60px;
+    height: 60px;
+    border-width: 2px;
+    animation: none;
+}
+
+.logo-minimal .logo-inner,
+.logo-minimal .logo-core,
+.logo-minimal .logo-beam {
+    display: none;
+}
+
+@keyframes logoEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-180deg);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.1) rotate(0deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.logo-entrance {
+    animation: logoEntrance 1s ease-out forwards;
+}
+
+@keyframes logoClick {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.logo-click {
+    animation: logoClick 0.3s ease;
+}
+
+.logo-light .logo-diamond,
+.logo-light .logo-inner {
+    border-color: #000000;
+}
+
+.logo-light .logo-core {
+    background: #000000;
+    box-shadow: 
+        0 0 15px #000000,
+        0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.logo-light .logo-beam {
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #000000,
+        transparent
+    );
+}
+
+.logo-light .logo-text {
+    color: #000000;
+    text-shadow: 
+        0 0 10px rgba(0, 0, 0, 0.2),
+        0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo-light .logo-tagline {
+    color: #666666;
+}
+
+.logo-colorful .logo-diamond {
+    border-color: #ffffff;
+    box-shadow: 
+        0 0 20px #00ffff,
+        inset 0 0 20px #ff00ff;
+}
+
+.logo-colorful .logo-inner {
+    border-color: #00ffff;
+}
+
+.logo-colorful .logo-core {
+    background: #ff00ff;
+    box-shadow: 
+        0 0 20px #ff00ff,
+        0 0 40px #00ffff;
+}
+
+@media (max-width: 768px) {
+    .logo-large {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .logo-large .logo-diamond {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .logo-large .logo-text {
+        font-size: 22px;
+        letter-spacing: 4px;
+    }
+    
+    .logo-large .logo-tagline {
+        font-size: 9px;
+        letter-spacing: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-large {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .logo-large .logo-text {
+        font-size: 18px;
+        letter-spacing: 3px;
+    }
+    
+    .logo-tagline {
+        display: none;
+    }
+}
+
+.logo-center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.logo-left {
+    margin-right: auto;
+}
+
+.logo-right {
+    margin-left: auto;
+}
+
+.logo-fixed {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.logo-loading .logo-diamond {
+    animation: logoRotate 2s linear infinite;
+}
+
+.logo-success .logo-core {
+    background: #00ff00;
+    box-shadow: 0 0 30px #00ff00;
+}
+
+.logo-error .logo-core {
+    background: #ff0000;
+    box-shadow: 0 0 30px #ff0000;
+}

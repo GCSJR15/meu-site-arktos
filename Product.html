@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKTOS | Detalhes do Produto</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/product.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">
+            <a href="home.html" class="arktos-logo logo-small">
+                <div class="logo-text-container">
+                    <div class="logo-text">ARKTOS</div>
+                </div>
+            </a>
+        </div>
+        
+        <nav class="header-nav">
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html#collection">Coleção</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-actions">
+            <div class="user-welcome" id="userWelcome"></div>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <button class="logout-btn" id="logoutBtn">Sair</button>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="home.html">Home</a> / 
+            <a href="home.html#collection">Coleção</a> / 
+            <span id="productCategory">Blazer</span> / 
+            <span id="productName">Detalhes</span>
+        </div>
+    </div>
+
+    <!-- Product Details -->
+    <main class="product-details">
+        <div class="container">
+            <div class="product-grid">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img src="https://via.placeholder.com/600x800/1a1a1a/ffffff?text=ARKTOS+PRODUCT" alt="Produto ARKTOS" id="mainImage">
+                    </div>
+                    <div class="image-thumbnails">
+                        <div class="thumbnail active" data-image="https://via.placeholder.com/150x200/1a1a1a/ffffff?text=ARKTOS+1">
+                            <img src="https://via.placeholder.com/150x200/1a1a1a/ffffff?text=ARKTOS+1" alt="Vista frontal">
+                        </div>
+                        <div class="thumbnail" data-image="https://via.placeholder.com/150x200/2a2a2a/ffffff?text=ARKTOS+2">
+                            <img src="https://via.placeholder.com/150x200/2a2a2a/ffffff?text=ARKTOS+2" alt="Vista lateral">
+                        </div>
+                        <div class="thumbnail" data-image="https://via.placeholder.com/150x200/3a3a3a/ffffff?text=ARKTOS+3">
+                            <img src="https://via.placeholder.com/150x200/3a3a3a/ffffff?text=ARKTOS+3" alt="Detalhe tecido">
+                        </div>
+                        <div class="thumbnail" data-image="https://via.placeholder.com/150x200/4a4a4a/ffffff?text=ARKTOS+4">
+                            <img src="https://via.placeholder.com/150x200/4a4a4a/ffffff?text=ARKTOS+4" alt="Vista posterior">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <div class="product-header">
+                        <h1 id="productTitle">Blazer Essential</h1>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-text">4.5 (42 avaliações)</span>
+                        </div>
+                    </div>
+
+                    <div class="product-price">
+                        <span class="current-price" id="productPrice">R$ 589,90</span>
+                        <span class="installment">ou 10x de R$ 58,99 sem juros</span>
+                    </div>
+
+                    <div class="product-description">
+                        <h3>Descrição</h3>
+                        <p id="productFullDescription">Blazer minimalista em algodão premium 100% egípcio. Corte moderno e atemporal com lapela slim. Forro em seda artificial, ombreiras removíveis e bolso interno para smartphone. Ideal para ocasiões formais e business casual.</p>
+                        
+                        <div class="product-features">
+                            <h3>Características</h3>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Tecido: 100% Algodão Egípcio</li>
+                                <li><i class="fas fa-check"></i> Peso: 280g/m²</li>
+                                <li><i class="fas fa-check"></i> Origem: Confecção nacional</li>
+                                <li><i class="fas fa-check"></i> Lavagem: Lavagem a seco recomendada</li>
+                                <li><i class="fas fa-check"></i> Garantia: 1 ano contra defeitos de fabricação</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Product Variations -->
+                    <div class="product-variations">
+                        <div class="variation-group">
+                            <label for="size">Tamanho</label>
+                            <div class="size-options">
+                                <button class="size-option active" data-size="P">P</button>
+                                <button class="size-option" data-size="M">M</button>
+                                <button class="size-option" data-size="G">G</button>
+                                <button class="size-option" data-size="GG">GG</button>
+                            </div>
+                        </div>
+
+                        <div class="variation-group">
+                            <label for="color">Cor</label>
+                            <div class="color-options">
+                                <button class="color-option active" data-color="#000000" style="background-color: #000000;"></button>
+                                <button class="color-option" data-color="#2a2a2a" style="background-color: #2a2a2a;"></button>
+                                <button class="color-option" data-color="#3a3a3a" style="background-color: #3a3a3a;"></button>
+                                <button class="color-option" data-color="#4a4a4a" style="background-color: #4a4a4a;"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity and Actions -->
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <label for="quantity">Quantidade</label>
+                            <div class="quantity-control">
+                                <button class="quantity-btn minus"><i class="fas fa-minus"></i></button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button class="quantity-btn plus"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-primary add-to-cart" id="addToCart">
+                                <i class="fas fa-shopping-bag"></i>
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="btn btn-secondary buy-now" id="buyNow">
+                                <i class="fas fa-bolt"></i>
+                                Comprar Agora
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Meta -->
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Frete grátis para todo Brasil</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Compra 100% segura</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Troca grátis em 30 dias</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">Produtos Relacionados</h2>
+            <div class="products-grid" id="relatedProducts">
+                <!-- Related products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="arktos-logo logo-medium">
+                        <div class="logo-visual">
+                            <div class="logo-diamond"></div>
+                            <div class="logo-inner"></div>
+                            <div class="logo-core"></div>
+                        </div>
+                        <div class="logo-text-container">
+                            <div class="logo-text">ARKTOS</div>
+                            <div class="logo-tagline">ESSENTIALS</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="footer-description">ARKTOS representa a interseção entre funcionalidade e estética. Criamos peças essenciais que transcendem temporadas.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="home.html#collection">Coleção</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p><i class="fas fa-envelope"></i> contato@arktos.com</p>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 ARKTOS. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/logo.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>
