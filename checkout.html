@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKTOS | Finalizar Compra</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body class="checkout-page">
+    <!-- Header -->
+    <header class="header header-checkout">
+        <div class="header-logo">
+            <a href="home.html" class="arktos-logo logo-small">
+                <div class="logo-text-container">
+                    <div class="logo-text">ARKTOS</div>
+                </div>
+            </a>
+        </div>
+        
+        <nav class="header-nav">
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html#collection">Coleção</a></li>
+                <li><a href="about.html">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-actions">
+            <div class="user-welcome" id="userWelcome"></div>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Sair</span>
+            </button>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Progresso do Checkout -->
+    <div class="checkout-progress">
+        <div class="container">
+            <div class="progress-step active" data-step="1">
+                <div class="progress-circle">1</div>
+                <span class="progress-label">Informações</span>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="progress-circle">2</div>
+                <span class="progress-label">Entrega</span>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="progress-circle">3</div>
+                <span class="progress-label">Pagamento</span>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="progress-circle">4</div>
+                <span class="progress-label">Confirmação</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="home.html">
+                <i class="fas fa-home"></i>
+                Home
+            </a>
+            <span class="separator">/</span>
+            <a href="cart.html">
+                <i class="fas fa-shopping-cart"></i>
+                Carrinho
+            </a>
+            <span class="separator">/</span>
+            <span>
+                <i class="fas fa-credit-card"></i>
+                Checkout
+            </span>
+        </div>
+    </div>
+
+    <!-- Checkout Main -->
+    <main class="checkout-main">
+        <div class="container">
+            <h1 class="page-title">Finalizar Compra</h1>
+            
+            <div class="checkout-layout">
+                <!-- Formulários -->
+                <div class="checkout-forms">
+                    <!-- Endereço de Entrega -->
+                    <section class="checkout-section" id="addressSection">
+                        <h2><i class="fas fa-home"></i> Informações de Entrega</h2>
+                        <form id="addressForm" class="checkout-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">
+                                        Nome Completo
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text" id="name" required 
+                                           placeholder="Digite seu nome completo"
+                                           minlength="3">
+                                    <span class="error-message">Nome deve ter pelo menos 3 caracteres</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">
+                                        <i class="fas fa-envelope"></i>
+                                        E-mail
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="email" id="email" required 
+                                           placeholder="seu@email.com">
+                                    <span class="error-message">Digite um e-mail válido</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">
+                                        <i class="fas fa-phone"></i>
+                                        Telefone
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="tel" id="phone" required 
+                                           placeholder="(11) 99999-9999">
+                                    <span class="error-message">Digite um telefone válido</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cep">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        CEP
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text" id="cep" required 
+                                           placeholder="00000-000"
+                                           maxlength="9">
+                                    <span class="error-message">Digite um CEP válido</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="address">
+                                        <i class="fas fa-road"></i>
+                                        Endereço
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text" id="address" required 
+                                           placeholder="Rua, Avenida, etc.">
+                                    <span class="error-message">Digite seu endereço</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="number">
+                                        <i class="fas fa-hashtag"></i>
+                                        Número
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text" id="number" required 
+                                           placeholder="123">
+                                    <span class="error-message">Digite o número</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="complement">
+                                        <i class="fas fa-building"></i>
+                                        Complemento
+                                    </label>
+                                    <input type="text" id="complement" 
+                                           placeholder="Apto, Bloco, etc.">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="neighborhood">
+                                        <i class="fas fa-map"></i>
+                                        Bairro
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text" id="neighborhood" required 
+                                           placeholder="Seu bairro">
+                                    <span class="error-message">Digite o bairro</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">
+                                        <i class="fas fa-city"></i>
+                                        Cidade
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text" id="city" required 
+                                           placeholder="Sua cidade">
+                                    <span class="error-message">Digite a cidade</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="state">
+                                        <i class="fas fa-flag"></i>
+                                        Estado
+                                        <span class="required">*</span>
+                                    </label>
+                                    <select id="state" required>
+                                        <option value="">Selecione seu estado</option>
+                                        <option value="AC">Acre</option>
+                                        <option value="AL">Alagoas</option>
+                                        <option value="AP">Amapá</option>
+                                        <option value="AM">Amazonas</option>
+                                        <option value="BA">Bahia</option>
+                                        <option value="CE">Ceará</option>
+                                        <option value="DF">Distrito Federal</option>
+                                        <option value="ES">Espírito Santo</option>
+                                        <option value="GO">Goiás</option>
+                                        <option value="MA">Maranhão</option>
+                                        <option value="MT">Mato Grosso</option>
+                                        <option value="MS">Mato Grosso do Sul</option>
+                                        <option value="MG">Minas Gerais</option>
+                                        <option value="PA">Pará</option>
+                                        <option value="PB">Paraíba</option>
+                                        <option value="PR">Paraná</option>
+                                        <option value="PE">Pernambuco</option>
+                                        <option value="PI">Piauí</option>
+                                        <option value="RJ">Rio de Janeiro</option>
+                                        <option value="RN">Rio Grande do Norte</option>
+                                        <option value="RS">Rio Grande do Sul</option>
+                                        <option value="RO">Rondônia</option>
+                                        <option value="RR">Roraima</option>
+                                        <option value="SC">Santa Catarina</option>
+                                        <option value="SP">São Paulo</option>
+                                        <option value="SE">Sergipe</option>
+                                        <option value="TO">Tocantins</option>
+                                    </select>
+                                    <span class="error-message">Selecione seu estado</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="deliveryNotes">
+                                    <i class="fas fa-sticky-note"></i>
+                                    Observações da Entrega
+                                </label>
+                                <textarea id="deliveryNotes" 
+                                          rows="3" 
+                                          placeholder="Instruções especiais para a entrega..."></textarea>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Método de Envio -->
+                    <section class="checkout-section" id="shippingSection">
+                        <h2><i class="fas fa-shipping-fast"></i> Escolha o Envio</h2>
+                        <div class="shipping-info">
+                            <p class="shipping-estimate">
+                                <i class="fas fa-clock"></i>
+                                Estimativa de entrega para 
+                                <strong id="estimatedCity">São Paulo, SP</strong>: 
+                                <span id="estimatedTime">3-5 dias úteis</span>
+                            </p>
+                        </div>
+                        <div class="shipping-methods" id="shippingMethods">
+                            <!-- Métodos serão carregados dinamicamente -->
+                            <div class="loader" style="display: none;"></div>
+                        </div>
+                        <div class="shipping-notice">
+                            <i class="fas fa-info-circle"></i>
+                            <span>As entregas são feitas de segunda a sexta, das 8h às 18h.</span>
+                        </div>
+                    </section>
+
+                    <!-- Método de Pagamento -->
+                    <section class="checkout-section" id="paymentSection">
+                        <h2><i class="fas fa-credit-card"></i> Forma de Pagamento</h2>
+                        
+                        <!-- Preview do Cartão -->
+                        <div class="credit-card-preview" id="cardPreview">
+                            <div class="card-type">
+                                <i class="fab fa-cc-visa"></i>
+                            </div>
+                            <div class="card-number-display" id="cardNumberDisplay">
+                                **** **** **** ****
+                            </div>
+                            <div class="card-details">
+                                <div class="cardholder-name" id="cardNameDisplay">
+                                    SEU NOME
+                                </div>
+                                <div class="card-expiry" id="cardExpiryDisplay">
+                                    MM/AA
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-methods">
+                            <div class="payment-tabs">
+                                <button class="payment-tab active" data-tab="credit">
+                                    <i class="fas fa-credit-card"></i>
+                                    Cartão de Crédito
+                                </button>
+                                <button class="payment-tab" data-tab="pix">
+                                    <i class="fas fa-qrcode"></i>
+                                    PIX
+                                </button>
+                                <button class="payment-tab" data-tab="boleto">
+                                    <i class="fas fa-barcode"></i>
+                                    Boleto
+                                </button>
+                            </div>
+                            
+                            <div class="payment-content">
+                                <!-- Cartão de Crédito -->
+                                <div class="tab-content active" id="creditTab">
+                                    <form id="creditCardForm" novalidate>
+                                        <div class="form-group">
+                                            <label for="cardNumber">
+                                                <i class="fas fa-credit-card"></i>
+                                                Número do Cartão
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="text" id="cardNumber" 
+                                                   maxlength="19" 
+                                                   placeholder="1234 5678 9012 3456"
+                                                   required>
+                                            <span class="error-message">Número do cartão inválido</span>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="cardName">
+                                                    <i class="fas fa-user"></i>
+                                                    Nome no Cartão
+                                                    <span class="required">*</span>
+                                                </label>
+                                                <input type="text" id="cardName" 
+                                                       placeholder="Como está no cartão"
+                                                       required>
+                                                <span class="error-message">Digite o nome como está no cartão</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="cardExpiry">
+                                                    <i class="fas fa-calendar"></i>
+                                                    Validade
+                                                    <span class="required">*</span>
+                                                </label>
+                                                <input type="text" id="cardExpiry" 
+                                                       maxlength="5" 
+                                                       placeholder="MM/AA"
+                                                       required>
+                                                <span class="error-message">Data inválida</span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cardCVC">
+                                                    <i class="fas fa-lock"></i>
+                                                    CVC
+                                                    <span class="required">*</span>
+                                                </label>
+                                                <input type="password" id="cardCVC" 
+                                                       maxlength="4" 
+                                                       placeholder="123"
+                                                       required>
+                                                <span class="error-message">Código de segurança inválido</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="installments">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                Parcelamento
+                                            </label>
+                                            <select id="installments">
+                                                <option value="1">1x R$ 0,00 sem juros</option>
+                                                <!-- opções serão preenchidas dinamicamente -->
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="save-card">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="saveCard">
+                                                <span>Salvar este cartão para compras futuras</span>
+                                            </label>
+                                        </div>
+                                    </form>
+                                </div>
+                                
+                                <!-- PIX -->
+                                <div class="tab-content" id="pixTab">
+                                    <div class="pix-info">
+                                        <div class="pix-qr-code">
+                                            <div class="qr-placeholder">
+                                                <i class="fas fa-qrcode"></i>
+                                                <p>QR Code será gerado após confirmação</p>
+                                            </div>
+                                        </div>
+                                        <div class="pix-instructions">
+                                            <h4><i class="fas fa-bolt"></i> Pague com PIX e ganhe 5% de desconto!</h4>
+                                            <ol>
+                                                <li>Finalize o pedido com PIX</li>
+                                                <li>Copie o código ou escaneie o QR Code</li>
+                                                <li>Pague no seu app bancário</li>
+                                                <li>Confirmação automática em segundos</li>
+                                            </ol>
+                                            <div class="pix-benefits">
+                                                <p><i class="fas fa-check-circle"></i> Aprovação instantânea</p>
+                                                <p><i class="fas fa-check-circle"></i> Mais seguro</p>
+                                                <p><i class="fas fa-check-circle"></i> Disponível 24/7</p>
+                                            </div>
+                                            <p class="pix-note">
+                                                <i class="fas fa-clock"></i>
+                                                Prazo para pagamento: 30 minutos
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Boleto -->
+                                <div class="tab-content" id="boletoTab">
+                                    <div class="boleto-info">
+                                        <div class="boleto-icon">
+                                            <i class="fas fa-barcode"></i>
+                                        </div>
+                                        <div class="boleto-instructions">
+                                            <h4><i class="fas fa-file-invoice"></i> Pagamento via Boleto</h4>
+                                            <ol>
+                                                <li>Finalize o pedido com boleto</li>
+                                                <li>O boleto será gerado e enviado por e-mail</li>
+                                                <li>Pague em qualquer banco ou lotérica</li>
+                                                <li>Seu pedido será processado após confirmação</li>
+                                            </ol>
+                                            <div class="boleto-details">
+                                                <p><i class="fas fa-calendar-day"></i> Vencimento: 3 dias úteis</p>
+                                                <p><i class="fas fa-exclamation-triangle"></i> Confirmação: até 3 dias úteis</p>
+                                            </div>
+                                            <p class="boleto-note">
+                                                <i class="fas fa-info-circle"></i>
+                                                A entrega só é liberada após confirmação do pagamento.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Resumo do Pedido -->
+                <div class="order-summary-checkout">
+                    <h2>
+                        <i class="fas fa-receipt"></i>
+                        Resumo do Pedido
+                    </h2>
+                    
+                    <div class="summary-header">
+                        <span>Produtos ( <span id="totalItems">0</span> )</span>
+                        <button class="edit-cart" onclick="window.location.href='cart.html'">
+                            <i class="fas fa-edit"></i>
+                            Editar
+                        </button>
+                    </div>
+                    
+                    <div class="summary-items" id="checkoutItems">
+                        <!-- Itens serão carregados do carrinho -->
+                        <div class="empty-cart-message">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>Seu carrinho está vazio</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span class="subtotal" id="checkoutSubtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Frete</span>
+                            <span class="shipping" id="checkoutShipping">-</span>
+                        </div>
+                        <div class="summary-row discount-row">
+                            <span>Desconto</span>
+                            <span class="discount" id="checkoutDiscount">R$ 0,00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span class="total-price" id="checkoutTotal">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <div class="coupon-section">
+                        <label for="checkoutCoupon">
+                            <i class="fas fa-tag"></i>
+                            Cupom de Desconto
+                        </label>
+                        <div class="coupon-input">
+                            <input type="text" id="checkoutCoupon" 
+                                   placeholder="Digite o código"
+                                   maxlength="20">
+                            <button type="button" class="btn-apply" id="applyCheckoutCoupon">
+                                <i class="fas fa-check"></i>
+                                Aplicar
+                            </button>
+                        </div>
+                        <div class="available-coupons">
+                            <p><i class="fas fa-gift"></i> Cupons disponíveis:</p>
+                            <ul>
+                                <li><strong>ARKTOS10</strong> - 10% de desconto</li>
+                                <li><strong>ARKTOS20</strong> - 20% de desconto (acima de R$ 500)</li>
+                                <li><strong>FRETEGRATIS</strong> - Frete grátis</li>
+                                <li><strong>PIX5</strong> - 5% extra no PIX</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="terms-agreement">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="termsAgreement" required>
+                            <span>
+                                Eu concordo com os 
+                                <a href="terms.html" class="terms-link" target="_blank">Termos de Serviço</a> 
+                                e 
+                                <a href="privacy.html" class="terms-link" target="_blank">Política de Privacidade</a> 
+                                <span class="required">*</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="marketingAgreement">
+                            <span>
+                                Desejo receber ofertas exclusivas e novidades por e-mail
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="checkout-actions">
+                        <button class="btn btn-primary btn-confirm" id="confirmOrder" disabled>
+                            <i class="fas fa-lock"></i>
+                            <span>Finalizar Compra</span>
+                            <span class="total-price-btn" id="confirmTotal">R$ 0,00</span>
+                        </button>
+                        <a href="cart.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i>
+                            Voltar ao Carrinho
+                        </a>
+                    </div>
+
+                    <div class="security-info">
+                        <div class="security-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Compra 100% segura com criptografia SSL</span>
+                        </div>
+                        <div class="security-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Não armazenamos dados do cartão</span>
+                        </div>
+                        <div class="security-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Garantia de 30 dias para devolução</span>
+                        </div>
+                        <div class="security-item">
+                            <i class="fas fa-headset"></i>
+                            <span>Suporte 24/7 por chat e e-mail</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-methods-logos">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/visa.svg" alt="Visa" title="Visa">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/mastercard.svg" alt="Mastercard" title="Mastercard">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/amex.svg" alt="American Express" title="American Express">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/paypal.svg" alt="PayPal" title="PayPal">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/pix.svg" alt="PIX" title="PIX">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="arktos-logo logo-medium">
+                        <div class="logo-visual">
+                            <div class="logo-diamond"></div>
+                            <div class="logo-inner"></div>
+                            <div class="logo-core"></div>
+                        </div>
+                        <div class="logo-text-container">
+                            <div class="logo-text">ARKTOS</div>
+                            <div class="logo-tagline">ESSENTIALS</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="footer-description">
+                    ARKTOS representa a interseção entre funcionalidade e estética. 
+                    Criamos peças essenciais que transcendem temporadas.
+                </p>
+                <div class="footer-certificates">
+                    <div class="certificate">
+                        <i class="fas fa-award"></i>
+                        <span>Qualidade Garantida</span>
+                    </div>
+                    <div class="certificate">
+                        <i class="fas fa-leaf"></i>
+                        <span>Produção Sustentável</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="home.html#collection"><i class="fas fa-tshirt"></i> Coleção</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> Contato</a></li>
+                    <li><a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    <li><a href="shipping.html"><i class="fas fa-truck"></i> Entregas</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato & Suporte</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> contato@arktos.com</p>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                    <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP</p>
+                    <p><i class="fas fa-clock"></i> Seg-Sex: 9h-18h</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Pinterest">
+                        <i class="fab fa-pinterest"></i>
+                    </a>
+                    <a href="#" class="social-link" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+                <div class="newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Receba novidades e ofertas exclusivas</p>
+                    <div class="newsletter-input">
+                        <input type="email" placeholder="Seu e-mail">
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 ARKTOS. Todos os direitos reservados.</p>
+                <div class="footer-policies">
+                    <a href="privacy.html">Política de Privacidade</a>
+                    <a href="terms.html">Termos de Serviço</a>
+                    <a href="returns.html">Trocas e Devoluções</a>
+                    <a href="shipping.html">Política de Envio</a>
+                </div>
+                <div class="payment-methods-footer">
+                    <span>Formas de pagamento:</span>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal-overlay hidden" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pedido Confirmado com Sucesso!</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Obrigado pela sua confiança!</h3>
+                <p class="order-id">
+                    <i class="fas fa-receipt"></i>
+                    Pedido #<span id="orderNumber">ARK000000</span>
+                </p>
+                <p class="order-total">
+                    <i class="fas fa-dollar-sign"></i>
+                    Total: <span id="orderTotal">R$ 0,00</span>
+                </p>
+                <div class="order-details">
+                    <p><i class="fas fa-envelope"></i> Um e-mail de confirmação foi enviado para você.</p>
+                    <p><i class="fas fa-truck"></i> Acompanhe seu pedido em sua conta.</p>
+                    <p><i class="fas fa-clock"></i> Tempo estimado de entrega: <span id="modalDeliveryTime">3-5 dias úteis</span></p>
+                </div>
+                <div class="order-actions">
+                    <button class="btn btn-outline" id="downloadInvoice">
+                        <i class="fas fa-download"></i>
+                        Baixar Nota Fiscal
+                    </button>
+                    <button class="btn btn-outline" id="printOrder">
+                        <i class="fas fa-print"></i>
+                        Imprimir Pedido
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="home.html" class="btn btn-primary">
+                    <i class="fas fa-shopping-bag"></i>
+                    Continuar Comprando
+                </a>
+                <a href="account.html#orders" class="btn btn-secondary" id="viewOrderDetails">
+                    <i class="fas fa-eye"></i>
+                    Ver Meus Pedidos
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Erro -->
+    <div class="modal-overlay hidden" id="errorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ocorreu um Erro</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3 id="errorTitle">Erro no Processamento</h3>
+                <p id="errorMessage">Ocorreu um erro ao processar seu pedido. Tente novamente.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="retryButton">
+                    <i class="fas fa-redo"></i>
+                    Tentar Novamente
+                </button>
+                <button class="btn btn-secondary" id="closeErrorModal">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loader Overlay -->
+    <div class="loader-overlay hidden" id="globalLoader">
+        <div class="loader-content">
+            <div class="loader"></div>
+            <p id="loaderMessage">Processando seu pedido...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/logo.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKTOS | Login</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/loading.css">
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/auth.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Loading -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <div class="arktos-logo logo-large logo-center logo-entrance">
+                <div class="logo-visual">
+                    <div class="logo-diamond"></div>
+                    <div class="logo-inner"></div>
+                    <div class="logo-core"></div>
+                    <div class="logo-beam"></div>
+                    <div class="logo-beam"></div>
+                    <div class="logo-beam"></div>
+                    <div class="logo-beam"></div>
+                </div>
+                <div class="logo-text-container">
+                    <div class="logo-text">ARKTOS</div>
+                    <div class="logo-tagline">ESSENTIALS</div>
+                </div>
+            </div>
+        </div>
+        <div class="loading-text">CARREGANDO</div>
+        <div class="loading-progress"></div>
+    </div>
+
+    <!-- Container de Autenticação -->
+    <div class="auth-container hidden" id="authContainer">
+        <!-- Login Form -->
+        <div class="auth-box" id="loginBox">
+            <div class="auth-header">
+                <div class="arktos-logo logo-large logo-center">
+                    <div class="logo-visual">
+                        <div class="logo-diamond"></div>
+                        <div class="logo-inner"></div>
+                        <div class="logo-core"></div>
+                    </div>
+                    <div class="logo-text-container">
+                        <div class="logo-text">ARKTOS</div>
+                        <div class="logo-tagline">ESSENTIALS</div>
+                    </div>
+                </div>
+                <h1 class="auth-title">Acesse sua conta</h1>
+                <p class="auth-subtitle">Entre para explorar nossa coleção exclusiva</p>
+            </div>
+
+            <div class="auth-message" id="loginMessage"></div>
+
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Sua senha" required>
+                    <button type="button" class="password-toggle" id="toggleLoginPassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        Lembrar-me
+                    </label>
+                    <a href="#" class="forgot-password" id="forgotPassword">Esqueci a senha</a>
+                </div>
+
+                <button type="submit" class="auth-button">Entrar</button>
+
+                <div class="auth-switch">
+                    <p>Não tem uma conta? <span class="switch-link" id="switchToRegister">Cadastre-se</span></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div class="auth-box hidden" id="registerBox">
+            <div class="auth-header">
+                <div class="arktos-logo logo-large logo-center">
+                    <div class="logo-visual">
+                        <div class="logo-diamond"></div>
+                        <div class="logo-inner"></div>
+                        <div class="logo-core"></div>
+                    </div>
+                    <div class="logo-text-container">
+                        <div class="logo-text">ARKTOS</div>
+                        <div class="logo-tagline">ESSENTIALS</div>
+                    </div>
+                </div>
+                <h1 class="auth-title">Criar conta</h1>
+                <p class="auth-subtitle">Junte-se à comunidade ARKTOS</p>
+            </div>
+
+            <div class="auth-message" id="registerMessage"></div>
+
+            <form class="auth-form" id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Nome completo</label>
+                    <input type="text" id="registerName" class="form-input" placeholder="Seu nome completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">E-mail</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Senha</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="Mínimo 6 caracteres" required minlength="6">
+                    <button type="button" class="password-toggle" id="toggleRegisterPassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirmar senha</label>
+                    <input type="password" id="registerConfirmPassword" class="form-input" placeholder="Digite novamente" required>
+                    <button type="button" class="password-toggle" id="toggleRegisterConfirmPassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+
+                <button type="submit" class="auth-button">Criar conta</button>
+
+                <div class="auth-switch">
+                    <p>Já tem uma conta? <span class="switch-link" id="switchToLogin">Faça login</span></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/logo.js"></script>
+    <script src="js/loading.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
